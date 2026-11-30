@@ -1,35 +1,15 @@
 class Solution:
-    def groupAnagrams(self, strs: List[str]) -> List[List[str]]:
-        # strs -> group all anagrams together into sublists
-        # 1. iterate through strs
-        # 2. count chars -> create unique key for every single string
-        # 3. add this key to a hashmap, then return entire thing as a list
+    def groupAnagrams(self, strs: list[str]) -> list[list[str]]:
+        # create a "key" (freq of each char) for each string
+        # create a hashmap, where I map key: list of strs
+        hashMap = defaultdict(list) # key (freq of each char): []
 
-        res = defaultdict(list)
-
-        for string in strs:
+        for s in strs:
             key = [0] * 26
-            for c in string:
-                key[ord(c) - ord("a")] += 1 
-            
-            res[tuple(key)].append(string)
-
+            for c in s:
+                key[ord(c) - ord("a")] += 1
+            hashMap[tuple(key)].append(s)
         
-        return list(res.values())
+        return list(hashMap.values())
 
-
-            
-        
-
-
-            
-
-            
-
-            
-
-
-
-        
-        
         
